@@ -82,6 +82,11 @@
           ],
           "default": "off",
           "markdownDescription": "Logging level of the language server. Logs will be saved in a file called bacon-ls.log if the level is not 'off'."
+        },
+        "bacon-ls.cargoCommandArguments": {
+          "type": "string",
+          "default": "clippy",
+          "description": "Command to run when using the native backend"
         }
       }
     }

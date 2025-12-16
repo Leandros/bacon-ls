@@ -283,6 +283,16 @@ impl LanguageServer for BaconLs {
         )));
     }
 
+    async fn did_change_configuration(&self, params: DidChangeConfigurationParams) {
+        tracing::debug!(?params, "DID CHANGE CONFIGURATION");
+        let mut state = self.state.write().await;
+        if let Some(settings) = params.settings.as_object() {
+            if let Some(value) = settings.get("cargoCommandArguments") {
+                state.cargo_command_args = value.as_str().unwrap_or_default().to_string();
+            }
+        }
+    }
+
     async fn did_open(&self, params: DidOpenTextDocumentParams) {
         tracing::trace!("client sent didOpen request");
         let mut state = self.state.write().await;
